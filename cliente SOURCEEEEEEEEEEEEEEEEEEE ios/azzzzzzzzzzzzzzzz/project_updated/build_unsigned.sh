@@ -25,7 +25,6 @@ APP="$ARCHIVE/Products/Applications/Cryptroic.app"
 test -d "$APP"
 
 python3 - "$APP/Info.plist" <<'PY'
-import os
 import plistlib
 import sys
 
@@ -34,14 +33,9 @@ with open(plist_path, "rb") as source:
     info = plistlib.load(source)
 info["CFBundleDisplayName"] = "Purpou cheats"
 info["CFBundleName"] = "Purpou cheats"
-info["PURPOUProjectCredential"] = os.environ.get("PURPOU_PROJECT_CREDENTIAL", "").strip()
 with open(plist_path, "wb") as destination:
     plistlib.dump(info, destination)
 PY
-
-if [[ -z "${PURPOU_PROJECT_CREDENTIAL:-}" ]]; then
-  echo 'PURPOU_PROJECT_CREDENTIAL is not configured; the app will show the pending-configuration message.'
-fi
 
 PATCH_DIR="$APP/Patches"
 mkdir -p "$PATCH_DIR"

@@ -21,8 +21,6 @@ jobs:
         xcode-version: latest-stable
         
     - name: Build unsigned IPA
-      env:
-        PURPOU_PROJECT_CREDENTIAL: ${{ secrets.PURPOU_PROJECT_CREDENTIAL }}
       run: |
         chmod +x build_unsigned.sh
         ./build_unsigned.sh

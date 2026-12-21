@@ -30,8 +30,6 @@ jobs:
           xcode-version: latest-stable
 
       - name: Build unsigned IPA
-        env:
-          PURPOU_PROJECT_CREDENTIAL: ${{ secrets.PURPOU_PROJECT_CREDENTIAL }}
         run: bash ./build_unsigned.sh
 
       - name: Verify IPA

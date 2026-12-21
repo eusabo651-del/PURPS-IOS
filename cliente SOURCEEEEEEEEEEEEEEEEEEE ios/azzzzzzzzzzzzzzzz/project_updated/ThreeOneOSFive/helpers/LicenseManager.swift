@@ -4,8 +4,6 @@ import Security
 
 private enum PurpouLicenseAPI {
     static let baseURL = URL(string: "https://keysauthapeyp.discloud.dev")!
-    static let projectCredential = (Bundle.main.object(forInfoDictionaryKey: "PURPOUProjectCredential") as? String ?? "")
-        .trimmingCharacters(in: .whitespacesAndNewlines)
 }
 
 @MainActor
@@ -74,13 +72,6 @@ final class LicenseManager: ObservableObject {
 
     private func sendRequest(key: String, endpoint: Endpoint, silent: Bool) {
         guard !requestInFlight else { return }
-        guard !PurpouLicenseAPI.projectCredential.isEmpty else {
-            isActive = false
-            isKeyValidated = false
-            message = "Configuração pendente: adicione PURPOU_PROJECT_CREDENTIAL aos secrets do GitHub Actions."
-            return
-        }
-
         requestInFlight = true
         if !silent {
             isBusy = true
@@ -105,7 +96,6 @@ final class LicenseManager: ObservableObject {
                 request.cachePolicy = .reloadIgnoringLocalCacheData
                 request.setValue("application/json", forHTTPHeaderField: "Content-Type")
                 request.setValue("application/json", forHTTPHeaderField: "Accept")
-                request.setValue("Bearer \(PurpouLicenseAPI.projectCredential)", forHTTPHeaderField: "Authorization")
                 request.httpBody = try JSONEncoder().encode(LicenseRequest(key: key, deviceID: deviceID))
 
                 let (data, response) = try await URLSession.shared.data(for: request)
@@ -133,6 +123,7 @@ final class LicenseManager: ObservableObject {
                 self.message = endpoint == .activate
                     ? "Key ativada e validada com sucesso."
                     : "Key validada com sucesso."
+                self.hasEnteredApp = true
 
                 if self.rememberKey {
                     self.saveKey(key)

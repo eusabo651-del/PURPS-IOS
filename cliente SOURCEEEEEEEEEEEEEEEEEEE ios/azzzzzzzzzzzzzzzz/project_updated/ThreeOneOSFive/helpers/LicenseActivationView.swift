@@ -85,7 +85,7 @@ struct LicenseActivationView: View {
     }
 
     private var subtitleText: some View {
-        Text(manager.isKeyValidated ? "Sua key está validada. Pressione entrar para acessar." : "Digite sua key para acessar o cheat.")
+        Text(manager.isKeyValidated ? "Key validada. Abrindo o app..." : "Digite sua key para acessar o cheat.")
             .font(.system(size: 13, weight: .medium, design: .rounded))
             .foregroundStyle(.white.opacity(0.68))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -202,7 +202,7 @@ struct LicenseActivationView: View {
                         .font(.system(size: 11, weight: .semibold, design: .rounded))
                         .foregroundStyle(.white.opacity(0.75))
                 }
-                Text("Toque em ENTRAR NO APP para acessar o painel.")
+                Text("Acesso autorizado. Abrindo a tela principal...")
                     .font(.system(size: 11, weight: .medium, design: .rounded))
                     .foregroundStyle(.white.opacity(0.6))
             }
