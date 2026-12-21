@@ -1,0 +1,155 @@
+╔══════════════════════════════════════════════════════════════╗
+║           CRYPTROIC — GUIA COMPLETO DE USO E ATUALIZAÇÃO    ║
+╚══════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  INFORMAÇÕES GERAIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Repositório GitHub : https://github.com/emathuesantonioffc-boop/cryptroic
+  Actions (build)    : https://github.com/emathuesantonioffc-boop/cryptroic/actions
+  Upload helpers     : https://github.com/emathuesantonioffc-boop/cryptroic/upload/main/ThreeOneOSFive/helpers
+  Upload Patches     : https://github.com/emathuesantonioffc-boop/cryptroic/upload/main/ThreeOneOSFive/Patches
+  Upload views       : https://github.com/emathuesantonioffc-boop/cryptroic/upload/main/ThreeOneOSFive/views
+  Upload exploit     : https://github.com/emathuesantonioffc-boop/cryptroic/upload/main/ThreeOneOSFive/exploit
+  Upload kexploit    : https://github.com/emathuesantonioffc-boop/cryptroic/upload/main/ThreeOneOSFive/kexploit
+  Source local       : C:\Users\Administrator\Downloads\project_updated
+  Senha do app       : Cryptroic
+  IPA gerado em      : Actions → Clica no build → Artifacts → Cryptroic-unsigned-ipa
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  COMO GERAR O IPA (BUILD)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  O build é feito automaticamente no GitHub toda vez que você
+  faz upload de arquivos. Mas pode rodar manualmente assim:
+
+  1. Acessa: https://github.com/emathuesantonioffc-boop/cryptroic/actions
+  2. Clica em "Build iOS IPA" no menu esquerdo
+  3. Clica no botão "Run workflow" → "Run workflow"
+  4. Aguarda ~2 minutos
+  5. Clica no build que terminou
+  6. Em "Artifacts" baixa o "Cryptroic-unsigned-ipa"
+  7. Extrai o .zip — dentro tem o Cryptroic-unsigned.ipa
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  COMO INSTALAR NO iPHONE (Sideloadly)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Requisitos:
+  - Sideloadly instalado (baixar em sideloadly.io)
+  - iPhone conectado no PC com cabo
+  - Apple ID (o email da conta Apple do iPhone)
+
+  Passo a passo:
+  1. Abre o Sideloadly
+  2. Arrasta o Cryptroic-unsigned.ipa para o Sideloadly
+  3. Coloca seu Apple ID e senha
+  4. Clica em "Advanced Options"
+  5. No campo Bundle ID coloca: com.cryptroic.app
+  6. Clica "Start"
+  7. Quando pedir código de verificação Apple, coloca o código
+  8. Aguarda instalar
+  9. No iPhone: Ajustes → Geral → VPN e Gerenc. de Dispositivo
+     → Confiar no app → Confiar
+
+  ATENÇÃO: Com Apple ID gratuito o app dura 7 dias.
+  Depois é só reinstalar pelo Sideloadly de novo.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  COMO TROCAR A SENHA DO APP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Abre o arquivo:
+     C:\Users\Administrator\Downloads\project_updated\
+     ThreeOneOSFive\helpers\LicenseManager.swift
+
+  2. Procura a linha:
+     private let kAccessPassword = "Cryptroic"
+
+  3. Troca "Cryptroic" pela senha nova (ex: "minhasenha123")
+
+  4. Salva o arquivo
+
+  5. Sobe o arquivo atualizado no GitHub:
+     → Acessa: https://github.com/emathuesantonioffc-boop/cryptroic/upload/main/ThreeOneOSFive/helpers
+     → Arrasta o LicenseManager.swift
+     → Clica "Commit changes"
+
+  6. O build roda automático — baixa o novo IPA em Actions
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  COMO ATUALIZAR OS PATCHES (.3105)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Os patches são os arquivos dentro de ThreeOneOSFive\Patches\
+  São os cheats em si (hs neck, drag headshot, etc).
+
+  Para atualizar:
+  1. Substitui os arquivos .3105 na pasta local:
+     C:\Users\Administrator\Downloads\project_updated\ThreeOneOSFive\Patches\
+
+  2. Sobe os novos no GitHub:
+     → Acessa: https://github.com/emathuesantonioffc-boop/cryptroic/upload/main/ThreeOneOSFive/Patches
+     → Arrasta os novos .3105
+     → Clica "Commit changes"
+
+  3. Build roda automático — baixa o novo IPA
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  COMO ATUALIZAR QUALQUER ARQUIVO DO SOURCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Regra geral:
+  1. Edita o arquivo na pasta local do projeto
+  2. Acessa o GitHub na pasta correspondente:
+     https://github.com/emathuesantonioffc-boop/cryptroic/upload/main/CAMINHO/DA/PASTA
+  3. Arrasta o arquivo atualizado
+  4. Commit → build automático → baixa o IPA
+
+  Pastas importantes:
+  → helpers\    = lógica do app (licença, patches, etc)
+  → views\      = telas do app
+  → Patches\    = arquivos de cheat .3105
+  → kexploit\   = kernel exploit
+  → exploit\    = exploits C
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ESTRUTURA DO PROJETO NO GITHUB
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  cryptroic/
+  ├── .github/workflows/build.yml  → workflow do build
+  ├── ThreeOneOSFive.xcodeproj/    → projeto Xcode
+  ├── ThreeOneOSFive/
+  │   ├── helpers/                 → lógica principal
+  │   ├── views/                   → telas
+  │   ├── Patches/                 → cheats .3105
+  │   ├── exploit/                 → exploit C
+  │   ├── kexploit/                → kernel exploit
+  │   ├── Assets.xcassets/         → ícones e imagens
+  │   ├── en.lproj / es.lproj...   → traduções
+  │   ├── App.swift
+  │   ├── ContentView.swift
+  │   └── Info.plist
+  ├── build_unsigned.sh
+  ├── build_esign_ready_ipa.sh
+  └── README.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  DICAS IMPORTANTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  - O GitHub Actions tem limite de 2.000 minutos/mês grátis
+    Em conta pública o limite é bem maior
+
+  - Os artifacts (IPA) ficam disponíveis por 7 dias no GitHub
+    Baixa e guarda no PC após o build
+
+  - Bundle ID para Sideloadly: com.cryptroic.app
+    (sempre usar esse para não dar conflito)
+
+  - Se o build falhar: clica no job com erro, expande os logs
+    e me passa o erro para corrigir
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

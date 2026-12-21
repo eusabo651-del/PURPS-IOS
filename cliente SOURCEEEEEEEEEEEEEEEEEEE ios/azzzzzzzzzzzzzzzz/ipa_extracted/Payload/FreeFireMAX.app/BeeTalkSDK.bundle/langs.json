@@ -1,0 +1,20 @@
+{
+  "last_updated": 1469418496,
+  "langs": [
+    {
+      "name": "en",
+      "notification": "0",
+      "display": "English"
+    },
+    {
+      "name": "vi",
+      "notification": "4",
+      "display": "Tiếng Việt"
+    },
+    {
+      "name": "th",
+      "notification": "3",
+      "display": "ไทย"
+    }
+  ]
+}

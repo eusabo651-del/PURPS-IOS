@@ -1,0 +1,47 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Xcode
+      uses: maxim-lobanov/setup-xcode@v1
+      with:
+        xcode-version: latest-stable
+        
+    - name: Build unsigned IPA
+      run: |
+        chmod +x build_unsigned.sh
+        ./build_unsigned.sh
+        
+    - name: Verify IPA exists
+      run: |
+        echo "Checking for IPA file..."
+        if [ -f "build/InjectBypass.ipa" ]; then
+          echo "✅ IPA found at build/InjectBypass.ipa"
+          ls -lh build/InjectBypass.ipa
+        else
+          echo "❌ IPA not found!"
+          echo "Contents of build directory:"
+          ls -la build/ || echo "Build directory doesn't exist"
+          exit 1
+        fi
+        
+    - name: Upload IPA artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: InjectBypass-unsigned-ipa
+        path: build/InjectBypass.ipa
+        if-no-files-found: error
+        retention-days: 30

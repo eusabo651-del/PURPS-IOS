@@ -1,0 +1,16 @@
+{
+  "last_updated": 1469418497009,
+  "translation": {
+    "alert_body_camera_disable": "เปิดให้ใช้กล้องหน้าได้ผ่านการตั้งค่า > ความเป็นส่วนตัว > กล้อง",
+    "alert_title_camera_disabled": "กล้องถูกปิดการใช้งาน",
+    "alert_vdo_insufficient_memory": "การบันทึกนานสุด %1$@ นาทีเนื่องจากความจำไม่พอ",
+    "btn_back": "กลับ",
+    "btn_close": "ปิด",
+    "label_error": "ผิดพลาด",
+    "label_hint_hide_camera": "แตะสองครั้งเพื่อ่อนกล้อง",
+    "label_hint_show_camera": "แอปนี้ไม่ได้รับอนุญาตการเข้าถึงกล้องกรุณาไปที่ ตั้งค่า > ความเป็นส่วนตัว > กล้อง เพื่อเปิดการเข้าถึง",
+    "label_ok": "OK",
+    "label_settings": "ตั้งค่า",
+    "label_warning": "คำเตือน"
+  }
+}

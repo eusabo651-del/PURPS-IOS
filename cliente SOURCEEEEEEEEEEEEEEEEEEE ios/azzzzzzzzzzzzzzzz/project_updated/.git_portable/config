@@ -1,0 +1,12 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = true
+	symlinks = false
+	ignorecase = true
+[user]
+	email = injectbypass@build.local
+	name = InjectBypass
+[remote "origin"]
+	url = https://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@github.com/danieluccas134-bit/INJECT-BYPASS-IOS.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
