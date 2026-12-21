@@ -341,17 +341,13 @@ struct ContentView: View {
 
     private var developerCredits: some View {
         VStack(spacing: 10) {
-            Text("Desenvolvido por dev dntk")
+            Text("purpou cheats")
                 .font(.system(size: 11, weight: .bold, design: .rounded))
                 .foregroundStyle(.white.opacity(0.72))
                 .multilineTextAlignment(.center)
 
-            Text("Entrar no Discord")
-                .font(.system(size: 10, weight: .semibold, design: .rounded))
-                .foregroundStyle(AppTheme.secondaryAccent.opacity(0.85))
-
             HStack(spacing: 10) {
-                channelButton(title: "dev dntk Discord", url: "https://discord.gg/k5W6n62zXT")
+                channelButton(title: "Discord", url: "https://discord.gg/TYSCkr9y3j")
             }
         }
         .frame(maxWidth: .infinity)

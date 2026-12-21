@@ -78,14 +78,6 @@ struct SettingsView: View {
                     Text(language.text("settings.supported_versions_footer"))
                 }
 
-                Section(language.text("settings.credits")) {
-                    creditsRow(
-                        name: "dev dntk",
-                        role: "Developer & Creator",
-                        url: "https://discord.gg/k5W6n62zXT"
-                    )
-                }
-
             }
             .tint(AppTheme.accent)
             .scrollContentBackground(.hidden)
