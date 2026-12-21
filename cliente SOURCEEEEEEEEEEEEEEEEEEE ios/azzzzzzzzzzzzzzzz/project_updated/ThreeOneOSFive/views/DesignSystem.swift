@@ -108,18 +108,10 @@ struct BrandLogoView: View {
     var height: CGFloat = 36
 
     var body: some View {
-        HStack(spacing: 4) {
-            Text("PURPOU")
-                .font(.system(size: height * 0.5, weight: .black, design: .rounded))
-                .foregroundStyle(Color.black)
-                .padding(.horizontal, 4)
-                .background(Color.white, in: RoundedRectangle(cornerRadius: 4, style: .continuous))
-            
-            Text("CHEATS")
-                .font(.system(size: height * 0.5, weight: .black, design: .rounded))
-                .foregroundStyle(Color.white)
-        }
-        .frame(height: height)
-        .accessibilityLabel("Logo")
+        Image("LOGO2")
+            .resizable()
+            .scaledToFit()
+            .frame(height: height)
+            .accessibilityLabel("Logo")
     }
 }
