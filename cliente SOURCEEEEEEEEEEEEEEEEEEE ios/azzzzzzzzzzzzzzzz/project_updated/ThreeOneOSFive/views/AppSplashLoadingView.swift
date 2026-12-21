@@ -7,7 +7,7 @@ struct AppSplashLoadingView: View {
     @State private var statusIndex = 0
 
     private let statusMessages = [
-        "Inicializando INJECT BYPASS...",
+        "Inicializando PURPOU CHEATS...",
         "Carregando módulos de segurança...",
         "Verificando integridade do sistema...",
         "Pronto!"
@@ -30,7 +30,7 @@ struct AppSplashLoadingView: View {
                         .scaleEffect(pulseScale)
                         .shadow(color: AppTheme.accent.opacity(0.65), radius: 24, y: 0)
 
-                    Text("INJECT BYPASS")
+                    Text("PURPOU CHEATS")
                         .font(.system(size: 20, weight: .black, design: .rounded))
                         .tracking(2.5)
                         .foregroundStyle(.white)

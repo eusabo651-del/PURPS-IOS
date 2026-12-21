@@ -13,7 +13,7 @@ struct SettingsView: View {
                 Section {
                     HStack(spacing: 14) {
                         VStack(alignment: .leading, spacing: 3) {
-                            Text("INJECT BYPASS").font(.headline)
+                            Text("PURPOU CHEATS").font(.headline)
                             Text(language.text("common.version", appVersion))
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
@@ -22,7 +22,7 @@ struct SettingsView: View {
                     .padding(.vertical, 4)
                 }
 
-                Section("Licença INJECT BYPASS") {
+                Section("SYSTEM KEY PURPOU") {
                     if let exp = licenseManager.expiresAt {
                         LabeledContent("Status", value: exp)
                     }

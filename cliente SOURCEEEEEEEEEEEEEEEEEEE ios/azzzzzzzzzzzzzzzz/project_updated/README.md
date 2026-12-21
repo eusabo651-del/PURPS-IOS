@@ -1,33 +1,21 @@
-# HYperRegedit / Cryptroic
+# Purpou cheats — projeto iOS
 
-هذا هو المشروع الكامل المرسل في أرشيف MediaFire، وليس نموذجًا جديدًا. يحتوي على مشروع Xcode الأصلي، الشاشات، الخدمات، الأصول، ملفات الـpatch، ووحدات العمل الداخلية.
+Projeto Xcode iOS 16+ para o app Purpou cheats. O repositório mantém as telas, serviços, recursos, patches e o script `build_unsigned.sh` para gerar um IPA não assinado em macOS com Xcode.
 
-## البنية
+## Sistema de keys
 
-- `ThreeOneOSFive/views`: واجهات التطبيق ونظام التصميم.
-- `ThreeOneOSFive/helpers`: الخدمات الداخلية مثل إدارة الملفات، المشاريع، التنظيف، التخزين، الأرشفة، وإدارة التفعيل.
-- `ThreeOneOSFive/Assets.xcassets`: الأيقونات والصور والخلفيات.
-- `ThreeOneOSFive/Patches`: حزم patch المضمنة في التطبيق.
-- `ThreeOneOSFive/exploit` و`ThreeOneOSFive/kexploit`: ملفات الدعم الأصلية للمشروع كما وردت في المصدر.
-- `ThreeOneOSFive.xcodeproj`: مشروع Xcode الكامل.
-- `build_unsigned.sh`: بناء IPA غير موقّع على macOS.
+O app usa a API PURPOU EXTERNAL em `https://keysauthapeyp.discloud.dev/`. A tela envia a key e um `device_id` UUID persistido no Keychain. A primeira validação usa `POST /v1/activate`; sessões posteriores usam `POST /v1/validate`. Ambas enviam `Authorization: Bearer <credencial do projeto>` e JSON `{"key":"...","device_id":"..."}`. O app não contém nem solicita a senha administrativa.
 
-## التفعيل
+A configuração do secret está pendente. Para habilitá-la no repositório GitHub, crie um Actions repository secret chamado `PURPOU_PROJECT_CREDENTIAL` com a credencial de projeto correspondente a `PURPOU CHEATS`. A credencial não é incluída neste ZIP nem no código-fonte. Sem ela, o app abre a tela de key e informa que a configuração está pendente.
 
-تم استبدال التحقق الشبكي بمدير تفعيل محلي داخل `helpers/LicenseManager.swift`. لا يحتاج التطبيق إلى API server لتفعيل الترخيص، والمفتاح المقبول هو:
+Quando definido, o workflow injeta o valor no `Info.plist` do IPA durante a compilação. Como qualquer credencial usada por um cliente iOS, esse valor pode ser extraído do aplicativo compilado; o secret evita colocá-lo no repositório, mas não o transforma em um segredo impossível de obter no dispositivo.
 
-```text
-Cryptroic
-```
+## Compilar
 
-يحفظ التفعيل في Keychain على الجهاز، ويمكن إزالة التفعيل من داخل التطبيق عبر `deactivate()`.
-
-## البناء
-
-يتطلب البناء جهاز macOS مع Xcode. يمكن تشغيل:
+Em macOS com Xcode:
 
 ```bash
 ./build_unsigned.sh
 ```
 
-ثم استخدام GitHub Actions من خلال Workflow البناء الموجود في `.github/workflows/build.yml`.
+O IPA será gerado em `build/PurpouCheats.ipa`. Para uma compilação local com autenticação, defina `PURPOU_PROJECT_CREDENTIAL` no ambiente antes de executar o script. No GitHub Actions, o workflow raiz lê o secret de mesmo nome.

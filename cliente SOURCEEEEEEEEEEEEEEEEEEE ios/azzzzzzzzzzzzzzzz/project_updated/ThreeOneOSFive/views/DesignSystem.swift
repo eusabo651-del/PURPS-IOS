@@ -109,17 +109,13 @@ struct BrandLogoView: View {
 
     var body: some View {
         HStack(spacing: 4) {
-            Text("INJECT")
+            Text("PURPOU")
                 .font(.system(size: height * 0.5, weight: .black, design: .rounded))
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: [Color.red, Color(red: 1.0, green: 0.2, blue: 0.2)],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                )
+                .foregroundStyle(Color.black)
+                .padding(.horizontal, 4)
+                .background(Color.white, in: RoundedRectangle(cornerRadius: 4, style: .continuous))
             
-            Text("BYPASS")
+            Text("CHEATS")
                 .font(.system(size: height * 0.5, weight: .black, design: .rounded))
                 .foregroundStyle(Color.white)
         }

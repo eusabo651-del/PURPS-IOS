@@ -1,151 +1,30 @@
-# 🔥 INJECT BYPASS - Guia de Compilação
+# Purpou cheats — compilação e configuração
 
-## 📦 App Configurado
+## Identidade do app
 
-✅ **Logo:** INJECT (vermelho) + BYPASS (branco)  
-✅ **Cores:** Vermelho + Preto  
-✅ **Login:** Senha fixa `123` (sem API)  
-✅ **Sistema:** 100% funcional  
+- Nome de exibição: `Purpou cheats`.
+- Tela de autenticação: `PURPOU CHEATS`, `SYSTEM KEY PURPOU` e `Digite sua key para acessar o cheat.`
+- A credencial `PURPOU_PROJECT_CREDENTIAL` não está incluída no ZIP nem no código-fonte.
 
----
+## Configurar a integração de keys
 
-## 🚀 OPÇÃO 1: Compilar no GitHub Actions (Recomendado)
+A API usada pelo app é `https://keysauthapeyp.discloud.dev/`, com `POST /v1/activate` na primeira ativação e `POST /v1/validate` nas validações seguintes. O cliente envia a key, um `device_id` UUID armazenado no Keychain e o header `Authorization: Bearer <credencial do projeto>`.
 
-### **Passo 1: Criar Repositório**
-1. Acessa: https://github.com/new
-2. Nome: `inject-bypass`
-3. Tipo: **Privado** (recomendado)
-4. Clica em **Create repository**
+A configuração do secret ainda está pendente. No repositório GitHub, abra **Settings → Secrets and variables → Actions → New repository secret** e crie `PURPOU_PROJECT_CREDENTIAL` com a credencial do projeto `PURPOU CHEATS`. O valor não deve ser colocado em arquivo versionado. Sem esse secret, o build compila, mas a tela de autenticação informa que falta configurar a credencial.
 
-### **Passo 2: Criar Token de Acesso**
-1. Vai em: https://github.com/settings/tokens
-2. Clica em **Generate new token (classic)**
-3. Nome: `inject-bypass-build`
-4. Permissões: Marca **☑ repo** (todas)
-5. Clica em **Generate token**
-6. **COPIA O TOKEN** (começa com `ghp_...`)
+A credencial é incorporada ao `Info.plist` do IPA durante o build e pode ser extraída do app instalado; guardar o valor como secret protege o código-fonte, não o binário distribuído.
 
-### **Passo 3: Configurar push_to_github.bat**
-Edita o arquivo `push_to_github.bat` e muda:
+## Compilar localmente
 
-```batch
-set GITHUB_USER=SEU_USERNAME_GITHUB
-set GITHUB_REPO=inject-bypass
-set GITHUB_TOKEN=COLA_SEU_TOKEN_AQUI
-```
-
-### **Passo 4: Fazer Upload**
-1. Clica 2x em `push_to_github.bat`
-2. Aguarda download do Git (primeira vez)
-3. Aguarda upload (~30 segundos)
-
-### **Passo 5: Baixar IPA Compilado**
-1. Vai em: `https://github.com/SEU_USER/inject-bypass/actions`
-2. Aguarda build terminar (~3-5 minutos)
-3. Clica no build que terminou
-4. Em **Artifacts**, baixa: `InjectBypass-unsigned-ipa`
-5. Extrai o arquivo `.zip`
-
----
-
-## 📱 OPÇÃO 2: Instalar no iPhone (Sideloadly)
-
-### **Requisitos:**
-- Sideloadly instalado → https://sideloadly.io
-- iPhone conectado com cabo USB
-- Apple ID (email da sua conta Apple)
-
-### **Passos:**
-1. Abre **Sideloadly**
-2. Arrasta `InjectBypass.ipa` para o Sideloadly
-3. Coloca teu **Apple ID** e **senha**
-4. Clica em **Advanced Options**:
-   - Bundle ID: `com.injectbypass.app`
-5. Clica em **Start**
-6. Coloca código **2FA** quando pedir
-7. Aguarda instalar (~2 minutos)
-
-### **No iPhone:**
-1. **Ajustes** → **Geral** → **VPN e Gerenciamento de Dispositivo**
-2. Clica no perfil do desenvolvedor
-3. Clica em **Confiar**
-4. Abre o app **INJECT BYPASS**
-5. Digita senha: **123**
-6. Aproveita! 🎮
-
----
-
-## ⚠️ Notas Importantes
-
-### **Apple ID Gratuito:**
-- App funciona por **7 dias**
-- Depois precisa reinstalar via Sideloadly
-
-### **Apple Developer ($99/ano):**
-- App funciona por **1 ano**
-- Sem necessidade de reinstalar
-
-### **Jailbreak:**
-- Com jailbreak, instala permanente
-
----
-
-## 🔐 Login no App
-
-**Senha:** `123`
-
-✅ Validação 100% local (sem internet)  
-✅ Pode salvar no Keychain  
-✅ Login instantâneo  
-
----
-
-## 🎨 Design
-
-- Logo: **INJECT** (vermelho) + **BYPASS** (branco)
-- Tema: Vermelho `#FF0000` + Preto
-- Interface moderna Dark Mode
-- Animações suaves
-
----
-
-## 📋 Patches Incluídos
-
-### FF NORMAL:
-- Hs Alto
-- Hs pescoço
-- Holograma
-- Magic
-- Skin Mendela
-- Skin V1
-
-### FF MAX:
-- Hs Alto
-- Hs pescoço
-- Holograma
-- Magic
-- Skin Mendela
-- Skin V1
-
----
-
-## 🛠️ Suporte
-
-**iOS Suportado:** 17.0 - 18.7.1
-
-**Devices:** iPhone 8 ou superior
-
----
-
-## ⚡ Build Local (Apenas se tiver Mac)
+Requisitos: macOS com Xcode. Execute no diretório do projeto:
 
 ```bash
 chmod +x build_unsigned.sh
 ./build_unsigned.sh
 ```
 
-IPA gerado em: `build/InjectBypass.ipa`
+O arquivo gerado é `build/PurpouCheats.ipa`. Para incluir a credencial numa compilação local, disponibilize `PURPOU_PROJECT_CREDENTIAL` apenas no ambiente do processo que executa o script.
 
----
+## Compilar no GitHub Actions
 
-**Desenvolvido por INJECT BYPASS** 🔥
+O workflow raiz `.github/workflows/build-ios.yml` compila em macOS e publica o artefato `PurpouCheats-unsigned-ipa`. Ele lê o secret opcional `PURPOU_PROJECT_CREDENTIAL`; se estiver ausente, o IPA é produzido com a configuração pendente e exibe essa condição na tela de autenticação.

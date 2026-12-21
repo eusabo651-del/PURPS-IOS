@@ -21,6 +21,8 @@ jobs:
         xcode-version: latest-stable
         
     - name: Build unsigned IPA
+      env:
+        PURPOU_PROJECT_CREDENTIAL: ${{ secrets.PURPOU_PROJECT_CREDENTIAL }}
       run: |
         chmod +x build_unsigned.sh
         ./build_unsigned.sh
@@ -28,9 +30,9 @@ jobs:
     - name: Verify IPA exists
       run: |
         echo "Checking for IPA file..."
-        if [ -f "build/InjectBypass.ipa" ]; then
-          echo "✅ IPA found at build/InjectBypass.ipa"
-          ls -lh build/InjectBypass.ipa
+        if [ -f "build/PurpouCheats.ipa" ]; then
+          echo "IPA found at build/PurpouCheats.ipa"
+          ls -lh build/PurpouCheats.ipa
         else
           echo "❌ IPA not found!"
           echo "Contents of build directory:"
@@ -41,7 +43,7 @@ jobs:
     - name: Upload IPA artifact
       uses: actions/upload-artifact@v4
       with:
-        name: InjectBypass-unsigned-ipa
-        path: build/InjectBypass.ipa
+        name: PurpouCheats-unsigned-ipa
+        path: build/PurpouCheats.ipa
         if-no-files-found: error
         retention-days: 30
