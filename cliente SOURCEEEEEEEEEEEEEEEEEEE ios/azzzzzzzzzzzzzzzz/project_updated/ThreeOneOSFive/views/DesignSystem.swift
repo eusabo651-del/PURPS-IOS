@@ -108,10 +108,22 @@ struct BrandLogoView: View {
     var height: CGFloat = 36
 
     var body: some View {
-        Image("LOGO2")
-            .resizable()
-            .scaledToFit()
-            .frame(height: height)
-            .accessibilityLabel("Logo")
+        HStack(spacing: 4) {
+            Text("INJECT")
+                .font(.system(size: height * 0.5, weight: .black, design: .rounded))
+                .foregroundStyle(
+                    LinearGradient(
+                        colors: [Color.red, Color(red: 1.0, green: 0.2, blue: 0.2)],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                )
+            
+            Text("BYPASS")
+                .font(.system(size: height * 0.5, weight: .black, design: .rounded))
+                .foregroundStyle(Color.white)
+        }
+        .frame(height: height)
+        .accessibilityLabel("Logo")
     }
 }

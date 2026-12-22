@@ -3,8 +3,8 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 BUILD_DIR="$ROOT/build"
-ARCHIVE="$BUILD_DIR/PurpouCheats.xcarchive"
-IPA="$BUILD_DIR/PurpouCheats.ipa"
+ARCHIVE="$BUILD_DIR/InjectBypass.xcarchive"
+IPA="$BUILD_DIR/InjectBypass.ipa"
 
 rm -rf "$BUILD_DIR"
 mkdir -p "$BUILD_DIR"
@@ -23,20 +23,6 @@ xcodebuild \
 
 APP="$ARCHIVE/Products/Applications/Cryptroic.app"
 test -d "$APP"
-
-python3 - "$APP/Info.plist" <<'PY'
-import plistlib
-import sys
-
-plist_path = sys.argv[1]
-with open(plist_path, "rb") as source:
-    info = plistlib.load(source)
-info["CFBundleDisplayName"] = "Purpou cheats"
-info["CFBundleName"] = "Purpou cheats"
-with open(plist_path, "wb") as destination:
-    plistlib.dump(info, destination)
-PY
-
 PATCH_DIR="$APP/Patches"
 mkdir -p "$PATCH_DIR"
 for package in "$APP"/*.3105; do
@@ -44,6 +30,10 @@ for package in "$APP"/*.3105; do
   mv "$package" "$PATCH_DIR/"
 done
 
+/usr/libexec/PlistBuddy -c "Set :CFBundleExecutable Cryptroic" "$APP/Info.plist" || true
+/usr/libexec/PlistBuddy -c "Set :CFBundlePackageType APPL" "$APP/Info.plist" || true
+/usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName InjectBypass" "$APP/Info.plist" || true
+/usr/libexec/PlistBuddy -c "Set :CFBundleName InjectBypass" "$APP/Info.plist" || true
 mkdir -p "$BUILD_DIR/Payload"
 cp -R "$APP" "$BUILD_DIR/Payload/"
 (

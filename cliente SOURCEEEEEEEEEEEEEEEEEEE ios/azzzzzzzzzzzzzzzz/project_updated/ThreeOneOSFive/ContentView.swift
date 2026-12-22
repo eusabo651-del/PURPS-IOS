@@ -329,7 +329,7 @@ struct ContentView: View {
                 .tracking(1.2)
                 .foregroundStyle(.white.opacity(0.72))
             Spacer()
-            Text("PURPOU CHEATS • PRONTO")
+            Text("INJECT BYPASS • PRONTO")
                 .font(.system(size: 9, weight: .bold, design: .rounded))
                 .foregroundStyle(AppTheme.accent.opacity(0.8))
         }
@@ -341,13 +341,17 @@ struct ContentView: View {
 
     private var developerCredits: some View {
         VStack(spacing: 10) {
-            Text("purpou cheats")
+            Text("Desenvolvido por dev dntk")
                 .font(.system(size: 11, weight: .bold, design: .rounded))
                 .foregroundStyle(.white.opacity(0.72))
                 .multilineTextAlignment(.center)
 
+            Text("Entrar no Discord")
+                .font(.system(size: 10, weight: .semibold, design: .rounded))
+                .foregroundStyle(AppTheme.secondaryAccent.opacity(0.85))
+
             HStack(spacing: 10) {
-                channelButton(title: "Discord", url: "https://discord.gg/TYSCkr9y3j")
+                channelButton(title: "dev dntk Discord", url: "https://discord.gg/k5W6n62zXT")
             }
         }
         .frame(maxWidth: .infinity)

@@ -1,19 +1,33 @@
-# Purpou cheats — projeto iOS
+# HYperRegedit / Cryptroic
 
-Projeto Xcode iOS 16+ para o app Purpou cheats. O repositório mantém as telas, serviços, recursos, patches e o script `build_unsigned.sh` para gerar um IPA não assinado em macOS com Xcode.
+هذا هو المشروع الكامل المرسل في أرشيف MediaFire، وليس نموذجًا جديدًا. يحتوي على مشروع Xcode الأصلي، الشاشات، الخدمات، الأصول، ملفات الـpatch، ووحدات العمل الداخلية.
 
-## Sistema de keys
+## البنية
 
-O app usa a API PURPOU EXTERNAL em `https://keysauthapeyp.discloud.dev/`. A tela envia a key e um `device_id` UUID persistido no Keychain. A primeira validação usa `POST /v1/activate`; sessões posteriores usam `POST /v1/validate`. Ambos enviam apenas o JSON `{"key":"...","device_id":"..."}`, sem header `Authorization` e sem depender de `PURPOU_PROJECT_CREDENTIAL`. O app não contém nem solicita a senha administrativa.
+- `ThreeOneOSFive/views`: واجهات التطبيق ونظام التصميم.
+- `ThreeOneOSFive/helpers`: الخدمات الداخلية مثل إدارة الملفات، المشاريع، التنظيف، التخزين، الأرشفة، وإدارة التفعيل.
+- `ThreeOneOSFive/Assets.xcassets`: الأيقونات والصور والخلفيات.
+- `ThreeOneOSFive/Patches`: حزم patch المضمنة في التطبيق.
+- `ThreeOneOSFive/exploit` و`ThreeOneOSFive/kexploit`: ملفات الدعم الأصلية للمشروع كما وردت في المصدر.
+- `ThreeOneOSFive.xcodeproj`: مشروع Xcode الكامل.
+- `build_unsigned.sh`: بناء IPA غير موقّع على macOS.
 
-A key lembrada e o identificador do dispositivo continuam armazenados no Keychain. As respostas e falhas da API continuam sendo apresentadas na tela de autenticação.
+## التفعيل
 
-## Compilar
+تم استبدال التحقق الشبكي بمدير تفعيل محلي داخل `helpers/LicenseManager.swift`. لا يحتاج التطبيق إلى API server لتفعيل الترخيص، والمفتاح المقبول هو:
 
-Em macOS com Xcode:
+```text
+Cryptroic
+```
+
+يحفظ التفعيل في Keychain على الجهاز، ويمكن إزالة التفعيل من داخل التطبيق عبر `deactivate()`.
+
+## البناء
+
+يتطلب البناء جهاز macOS مع Xcode. يمكن تشغيل:
 
 ```bash
 ./build_unsigned.sh
 ```
 
-O IPA será gerado em `build/PurpouCheats.ipa`. Não é necessária variável ou secret de credencial para compilar ou usar a tela de ativação.
+ثم استخدام GitHub Actions من خلال Workflow البناء الموجود في `.github/workflows/build.yml`.

@@ -48,7 +48,7 @@ struct LicenseActivationView: View {
             Text("Version: 1.1.0")
                 .font(.system(size: 13, weight: .semibold, design: .rounded))
                 .foregroundStyle(.white.opacity(0.55))
-            Text("Package: PURPOU CHEATS")
+            Text("Package: INJECT BYPASS")
                 .font(.system(size: 12, weight: .bold, design: .rounded))
                 .foregroundStyle(AppTheme.secondaryAccent.opacity(0.9))
                 .padding(.top, 3)
@@ -77,7 +77,7 @@ struct LicenseActivationView: View {
             Image(systemName: manager.isBusy ? "arrow.triangle.2.circlepath" : (manager.isKeyValidated ? "checkmark.shield.fill" : "key.fill"))
                 .foregroundStyle(manager.isKeyValidated ? Color.green : AppTheme.accent)
                 .font(.system(size: 16, weight: .bold))
-            Text(manager.isBusy ? "Verificando..." : (manager.isKeyValidated ? "Key aceita" : "SYSTEM KEY PURPOU"))
+            Text(manager.isBusy ? "Verificando..." : (manager.isKeyValidated ? "Senha Aceita" : "Senha INJECT BYPASS"))
                 .font(.system(size: 16, weight: .black, design: .rounded))
                 .foregroundStyle(.white)
             Spacer()
@@ -85,7 +85,7 @@ struct LicenseActivationView: View {
     }
 
     private var subtitleText: some View {
-        Text(manager.isKeyValidated ? "Key validada. Abrindo o app..." : "Digite sua key para acessar o cheat.")
+        Text(manager.isKeyValidated ? "Sua chave está validada. Pressione entrar para acessar." : "Digite a senha para acessar o INJECT BYPASS")
             .font(.system(size: 13, weight: .medium, design: .rounded))
             .foregroundStyle(.white.opacity(0.68))
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -93,7 +93,7 @@ struct LicenseActivationView: View {
 
     private var keyInput: some View {
         HStack(spacing: 8) {
-            TextField("Digite sua key", text: $key)
+            TextField("Digite a senha", text: $key)
                 .focused($keyFocused)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
@@ -131,7 +131,7 @@ struct LicenseActivationView: View {
     }
 
     private var rememberToggle: some View {
-        Toggle("Lembrar key neste dispositivo", isOn: $manager.rememberKey)
+        Toggle("Lembrar senha neste dispositivo", isOn: $manager.rememberKey)
             .font(.system(size: 12, weight: .bold, design: .rounded))
             .foregroundStyle(.white.opacity(0.72))
             .tint(AppTheme.accent)
@@ -171,7 +171,7 @@ struct LicenseActivationView: View {
                 Button(action: activate) {
                     HStack(spacing: 9) {
                         Image(systemName: manager.isBusy ? "hourglass" : "checkmark.shield.fill")
-                        Text(manager.isBusy ? "VERIFICANDO..." : "VALIDAR KEY")
+                        Text(manager.isBusy ? "VERIFICANDO..." : "VALIDAR SENHA")
                     }
                     .font(.system(size: 14, weight: .black, design: .rounded))
                     .foregroundStyle(.white)
@@ -193,7 +193,7 @@ struct LicenseActivationView: View {
                 HStack(spacing: 6) {
                     Image(systemName: "checkmark.seal.fill")
                         .foregroundStyle(.green)
-                    Text("KEY VALIDADA COM SUCESSO!")
+                    Text("SENHA VALIDADA COM SUCESSO!")
                         .font(.system(size: 12, weight: .heavy, design: .rounded))
                         .foregroundStyle(.green)
                 }
@@ -202,7 +202,7 @@ struct LicenseActivationView: View {
                         .font(.system(size: 11, weight: .semibold, design: .rounded))
                         .foregroundStyle(.white.opacity(0.75))
                 }
-                Text("Acesso autorizado. Abrindo a tela principal...")
+                Text("Toque em ENTRAR NO APP para acessar o painel.")
                     .font(.system(size: 11, weight: .medium, design: .rounded))
                     .foregroundStyle(.white.opacity(0.6))
             }
