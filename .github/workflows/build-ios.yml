@@ -34,15 +34,15 @@ jobs:
 
       - name: Verify IPA
         run: |
-          test -s build/PurpouCheats.ipa
-          unzip -tq build/PurpouCheats.ipa
-          ls -lh build/PurpouCheats.ipa
+          test -s build/InjectBypass.ipa
+          unzip -tq build/InjectBypass.ipa
+          ls -lh build/InjectBypass.ipa
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PurpouCheats-unsigned-ipa
-          path: 'cliente SOURCEEEEEEEEEEEEEEEEEEE ios/azzzzzzzzzzzzzzzz/project_updated/build/PurpouCheats.ipa'
+          name: InjectBypass-unsigned-ipa
+          path: 'cliente SOURCEEEEEEEEEEEEEEEEEEE ios/azzzzzzzzzzzzzzzz/project_updated/build/InjectBypass.ipa'
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
