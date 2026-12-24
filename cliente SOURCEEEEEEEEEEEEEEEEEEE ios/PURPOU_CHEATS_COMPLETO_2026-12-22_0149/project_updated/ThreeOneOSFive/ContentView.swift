@@ -16,6 +16,7 @@ struct ContentView: View {
     @State private var aimDragEnabled = false
     @State private var aimBodyPackageEnabled = false
     @State private var hspeitoffEnabled = false
+    @State private var greenHologramEnabled = false
     // FF MAX states - Apenas 3 patches
     @State private var maxAimDragEnabled = false
     @State private var maxAimBodyPackageEnabled = false
@@ -192,6 +193,8 @@ struct ContentView: View {
                     patchRow(name: "HS Alto + Pescoço + Antena", target: "FREE FIRE • NORMAL", package: "Cryptroic File (6).3105",  color: AppTheme.accent, state: $aimDragEnabled)
                     patchRow(name: "Balas Mágicas",             target: "FREE FIRE • NORMAL", package: "Cryptroic File (7).3105", color: AppTheme.accent, state: $aimBodyPackageEnabled)
                     patchRow(name: "HS Pescoço + Antena",       target: "FREE FIRE • NORMAL", package: "Cryptroic File (9).3105",  color: AppTheme.accent, state: $hspeitoffEnabled)
+                    patchRow(name: "Green Hologram",            target: "FREE FIRE • NORMAL", package: "GREEN HOLOGRAM FF NORMAL.3105", color: AppTheme.accent, state: $greenHologramEnabled)
+                    unavailablePatchRow(name: "Txt Mandela", target: "FREE FIRE • NORMAL", detail: "PATCH NÃO ENCONTRADO NO ZIP")
                 }
                 .transition(.opacity.combined(with: .move(edge: .leading)))
             } else {
@@ -368,6 +371,7 @@ struct ContentView: View {
         aimDragEnabled            = isPatchActive("Cryptroic File (6).3105")
         aimBodyPackageEnabled     = isPatchActive("Cryptroic File (7).3105")
         hspeitoffEnabled          = isPatchActive("Cryptroic File (9).3105")
+        greenHologramEnabled      = isPatchActive("GREEN HOLOGRAM FF NORMAL.3105")
         // FF MAX - Apenas 3 patches
         maxAimDragEnabled         = isPatchActive("Cryptroic File (6).3105")
         maxAimBodyPackageEnabled  = isPatchActive("Cryptroic File (7).3105")
@@ -391,6 +395,7 @@ struct ContentView: View {
         case "Cryptroic File (6).3105":  aimDragEnabled = enabled
         case "Cryptroic File (7).3105": aimBodyPackageEnabled = enabled
         case "Cryptroic File (9).3105":  hspeitoffEnabled = enabled
+        case "GREEN HOLOGRAM FF NORMAL.3105": greenHologramEnabled = enabled
         // FF MAX - Apenas 3 patches (mesmos nomes, mas detecta pelo selectedGame)
         default:
             // Para FF MAX, usa os mesmos arquivos
@@ -501,6 +506,35 @@ struct ContentView: View {
                 self.patchOperationBusy = false
             }
         }
+    }
+
+    private func unavailablePatchRow(name: String, target: String, detail: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: "questionmark.folder.fill")
+                .font(.system(size: 15, weight: .bold))
+                .foregroundStyle(.orange)
+                .frame(width: 32, height: 32)
+                .background(Color.orange.opacity(0.10), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name)
+                    .font(.system(size: 15, weight: .black, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.72))
+                Text("\(target) • \(detail)")
+                    .font(.system(size: 9, weight: .bold, design: .rounded))
+                    .tracking(0.8)
+                    .foregroundStyle(.orange.opacity(0.82))
+            }
+
+            Spacer()
+            Image(systemName: "lock.fill")
+                .foregroundStyle(.white.opacity(0.36))
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(Color.black.opacity(0.28), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.orange.opacity(0.24), lineWidth: 1))
+        .accessibilityLabel("\(name), arquivo de patch não encontrado")
     }
 
     private func openGame(scheme: String) {
