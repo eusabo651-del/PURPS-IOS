@@ -127,9 +127,14 @@ enum PatchTransaction {
             let bundleID = try PatchPathValidator.canonicalBundleIdentifier(rule.bundleID)
             guard bundleID == rule.bundleID else { throw PatchPackageError.invalidProject }
             let root = try resolvedRoot(for: bundleID)
-            let target = try PatchPathValidator.resolveContainedTargetURL(
+            let requestedTarget = try PatchPathValidator.resolveContainedTargetURL(
                 relativePath: rule.relativePath,
                 containerRoot: root
+            )
+            let target = try resolvePatchTarget(
+                requestedTarget,
+                relativePath: rule.relativePath,
+                fileManager: fileManager
             )
             let targetKey = target.path
             guard targetKeys.insert(targetKey).inserted else {
@@ -468,6 +473,43 @@ enum PatchTransaction {
                 throw PatchPackageError.applyFailed
             }
         }
+    }
+
+    /// Asset-bundle filenames commonly contain a content hash that changes
+    /// between game updates. If a bundled patch references an older hash,
+    /// target the current sibling with the same logical filename prefix rather
+    /// than silently creating a file the game will never read.
+    private static func resolvePatchTarget(
+        _ requestedTarget: URL,
+        relativePath: String,
+        fileManager: FileManager
+    ) throws -> URL {
+        guard !fileManager.fileExists(atPath: requestedTarget.path) else {
+            return requestedTarget
+        }
+
+        let filename = requestedTarget.lastPathComponent
+        let dynamicPrefixes = ["shaders.", "assetindexer."]
+        guard let prefix = dynamicPrefixes.first(where: { filename.hasPrefix($0) }) else {
+            return requestedTarget
+        }
+
+        let parent = requestedTarget.deletingLastPathComponent()
+        let candidates = try fileManager.contentsOfDirectory(
+            at: parent,
+            includingPropertiesForKeys: [.isRegularFileKey],
+            options: [.skipsHiddenFiles]
+        ).filter { candidate in
+            candidate.lastPathComponent.hasPrefix(prefix)
+                && (try? candidate.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile) == true
+        }
+
+        guard let resolved = candidates.sorted(by: { $0.lastPathComponent < $1.lastPathComponent }).first else {
+            log("patch: target not found and no hash-matched sibling for \(relativePath)")
+            throw PatchPackageError.applyFailed
+        }
+        log("patch: remapped hash target \(filename) -> \(resolved.lastPathComponent)")
+        return resolved
     }
 
     private static func directoryKeySort(_ lhs: String, _ rhs: String) -> Bool {
