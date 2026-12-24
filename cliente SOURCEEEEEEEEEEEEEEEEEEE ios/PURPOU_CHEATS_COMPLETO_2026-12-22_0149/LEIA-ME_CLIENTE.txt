@@ -1,0 +1,176 @@
+╔══════════════════════════════════════════════════════════════╗
+║  PURPOU CHEATS - iOS Patch System                            ║
+║  Projeto Completo para o Cliente                             ║
+╚══════════════════════════════════════════════════════════════╝
+
+📦 CONTEÚDO DO PROJETO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ project_updated/
+   └── Código completo do app PURPOU CHEATS iOS
+   └── 3 patches incluídos (Cryptroic File 6, 7, 9)
+   └── Tema: Black & White
+   └── API: keysauthapeyp.discloud.dev/v1/activate
+   └── Nome: PURPOU CHEATS
+
+
+🎯 O QUE ESTÁ PRONTO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ App compilável
+✅ Patches funcionando (3 patches do OBB 16)
+✅ Nome mudado de INJECT BYPASS → PURPOU CHEATS
+✅ Cores: Preto e Branco (black/white theme)
+✅ API atualizada: keysauthapeyp.discloud.dev/v1/activate
+✅ Enviado para GitHub: github.com/dantkkjz-ctrl/ios-cliente
+✅ GitHub Actions configurado (compila automaticamente)
+
+
+📱 PATCHES INCLUÍDOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Cryptroic File (6).3105  - HS Alto + Pescoço + Antena (46KB)
+2. Cryptroic File (7).3105  - Balas Mágicas (46KB)
+3. Cryptroic File (9).3105  - HS Pescoço + Antena (46KB)
+
+📍 Localização: project_updated/ThreeOneOSFive/Patches/
+
+
+🛠️ COMO COMPILAR LOCALMENTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Abra o projeto no Xcode:
+   project_updated/ThreeOneOSFive.xcodeproj
+
+2. Selecione o esquema "Cryptroic"
+
+3. Build > Archive
+
+4. Export sem assinatura
+
+5. IPA vai estar em: project_updated/build/
+
+
+🌐 GITHUB ACTIONS (AUTOMÁTICO)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Repositório: https://github.com/dantkkjz-ctrl/ios-cliente
+
+Toda vez que você fizer push:
+1. GitHub Actions compila automaticamente
+2. Gera o IPA
+3. Disponibiliza em Artifacts
+
+Como baixar:
+- Acesse: https://github.com/dantkkjz-ctrl/ios-cliente/actions
+- Clique no último build verde ✅
+- Em "Artifacts" baixe o IPA
+
+
+⚙️ CONFIGURAÇÕES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Bundle ID: com.apple.mobile.MobileHouseArrest
+Nome do App: PURPOU CHEATS
+Display Name: PURPOU CHEATS
+Versão: 1.0
+iOS mínimo: 16.0
+
+API Endpoint: keysauthapeyp.discloud.dev/v1/activate
+Método: POST
+Body: { "device_id": "UDID do iPhone" }
+
+
+🎨 TEMA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Cor Principal: Branco (#FFFFFF)
+Cor Secundária: Branco (#FFFFFF)
+Background: Preto (#000000)
+Estilo: Black & White minimal
+
+
+⚠️ AVISOS IMPORTANTES REMOVIDOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Removido: "FECHE O FREE FIRE ANTES DE ATIVAR"
+✅ Removido: Avisos chatos sobre fechar o jogo
+✅ Interface limpa e direta
+
+
+🔧 PROBLEMAS CONHECIDOS E SOLUÇÕES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ ERRO: "targetAppUnavailable"
+   Causa: Free Fire não está instalado no iPhone
+   Solução: Instale o Free Fire primeiro
+
+❌ ERRO: "PACKAGE NOT FOUND"
+   Causa: Patches não foram incluídos no build
+   Status: ✅ CORRIGIDO (última versão)
+
+❌ Logo aparece INJECT (vermelho)
+   Causa: AppIcon estava vazio
+   Status: ✅ CORRIGIDO (AppIcon1024.png adicionado)
+
+
+📂 ESTRUTURA DO PROJETO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+project_updated/
+├── ThreeOneOSFive.xcodeproj     # Projeto Xcode
+├── ThreeOneOSFive/              # Código fonte
+│   ├── Assets.xcassets/         # Imagens e ícones
+│   ├── Patches/                 # 3 patches .3105
+│   ├── ContentView.swift        # Interface principal
+│   ├── SettingsView.swift       # Tela de configurações
+│   └── helpers/                 # Código auxiliar
+├── build_unsigned.sh            # Script de build
+└── .github/workflows/           # GitHub Actions
+
+
+🚀 DEPLOY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Para enviar pro cliente:
+
+1. OPÇÃO 1: Enviar este ZIP completo
+   - Cliente pode compilar localmente no Xcode
+
+2. OPÇÃO 2: Cliente usa GitHub Actions
+   - Cliente acessa: github.com/dantkkjz-ctrl/ios-cliente
+   - Baixa IPA dos Artifacts
+   - Instala com Sideloadly/ESign/TrollStore
+
+3. OPÇÃO 3: Você compila e envia o IPA pronto
+   - Build local
+   - Enviar apenas o .ipa
+
+
+📞 SUPORTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Se o cliente tiver problemas:
+
+1. Verificar iOS 18.7.10 compatível ✅
+2. Free Fire deve estar instalado
+3. Patches corretos (6, 7, 9) ✅
+4. API funcionando: keysauthapeyp.discloud.dev
+
+
+✅ CHECKLIST FINAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Nome: PURPOU CHEATS
+✅ Tema: Black & White
+✅ Patches: 3 incluídos (6, 7, 9)
+✅ API: keysauthapeyp.discloud.dev/v1/activate
+✅ Logo: Correto (não mais INJECT)
+✅ Avisos chatos: Removidos
+✅ GitHub: Configurado
+✅ Build: Funcional
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  PROJETO PRONTO PARA ENTREGA! 🎉
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
