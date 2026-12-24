@@ -312,7 +312,7 @@ struct ContentView: View {
 
     private var developerCredits: some View {
         VStack(spacing: 10) {
-            Text("Desenvolvido por dev dntk")
+            Text("Desenvolvido por Purpou cheats.")
                 .font(.system(size: 11, weight: .bold, design: .rounded))
                 .foregroundStyle(.white.opacity(0.72))
                 .multilineTextAlignment(.center)
@@ -322,7 +322,7 @@ struct ContentView: View {
                 .foregroundStyle(AppTheme.secondaryAccent.opacity(0.85))
 
             HStack(spacing: 10) {
-                channelButton(title: "dev dntk Discord", url: "https://discord.gg/k5W6n62zXT")
+                channelButton(title: "Purpou dev", url: "https://discord.gg/s6WY3dvT4r")
             }
         }
         .frame(maxWidth: .infinity)
